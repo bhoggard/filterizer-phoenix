@@ -3,9 +3,11 @@ defmodule Filterizer.Repo.Migrations.CreateNeighborhoods do
 
   def change do
     create table(:neighborhoods) do
-      add :name, :string
+      add :name, :string, null: false
 
       timestamps(type: :utc_datetime)
     end
+
+    create unique_index(:neighborhoods, [:name])
   end
 end
