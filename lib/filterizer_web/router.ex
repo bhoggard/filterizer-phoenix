@@ -20,6 +20,16 @@ defmodule FilterizerWeb.Router do
     get "/", PageController, :home
   end
 
+  # mix phx.gen.live Listings Neighborhood neighborhoods name:string --web Admin
+  scope "/admin", FilterizerWeb.Admin do
+    pipe_through :browser
+
+    live "/neighborhoods", NeighborhoodLive.Index, :index
+    live "/neighborhoods/new", NeighborhoodLive.Form, :new
+    live "/neighborhoods/:id", NeighborhoodLive.Show, :show
+    live "/neighborhoods/:id/edit", NeighborhoodLive.Form, :edit
+  end
+
   # Other scopes may use custom stacks.
   # scope "/api", FilterizerWeb do
   #   pipe_through :api
