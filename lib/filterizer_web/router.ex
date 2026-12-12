@@ -28,6 +28,11 @@ defmodule FilterizerWeb.Router do
     live "/neighborhoods/new", NeighborhoodLive.Form, :new
     live "/neighborhoods/:id", NeighborhoodLive.Show, :show
     live "/neighborhoods/:id/edit", NeighborhoodLive.Form, :edit
+
+    live "/venues", VenueLive.Index, :index
+    live "/venues/new", VenueLive.Form, :new
+    live "/venues/:id", VenueLive.Show, :show
+    live "/venues/:id/edit", VenueLive.Form, :edit
   end
 
   # Other scopes may use custom stacks.

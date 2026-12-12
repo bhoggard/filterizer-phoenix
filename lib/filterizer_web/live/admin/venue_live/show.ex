@@ -1,0 +1,39 @@
+defmodule FilterizerWeb.Admin.VenueLive.Show do
+  use FilterizerWeb, :live_view
+
+  alias Filterizer.Listings
+
+  @impl true
+  def render(assigns) do
+    ~H"""
+    <Layouts.app flash={@flash}>
+      <.header>
+        Venue {@venue.id}
+        <:subtitle>This is a venue record from your database.</:subtitle>
+        <:actions>
+          <.button navigate={~p"/admin/venues"}>
+            <.icon name="hero-arrow-left" />
+          </.button>
+          <.button variant="primary" navigate={~p"/admin/venues/#{@venue}/edit?return_to=show"}>
+            <.icon name="hero-pencil-square" /> Edit venue
+          </.button>
+        </:actions>
+      </.header>
+
+      <.list>
+        <:item title="Name">{@venue.name}</:item>
+        <:item title="Address">{@venue.address}</:item>
+        <:item title="Website">{@venue.website}</:item>
+      </.list>
+    </Layouts.app>
+    """
+  end
+
+  @impl true
+  def mount(%{"id" => id}, _session, socket) do
+    {:ok,
+     socket
+     |> assign(:page_title, "Show Venue")
+     |> assign(:venue, Listings.get_venue!(id))}
+  end
+end
